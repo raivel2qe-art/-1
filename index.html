@@ -495,7 +495,7 @@
         }
 
         function triggerUpload() {
-            if (currentFolder === 'KILLEFFECTS' || currentFolder === 'SOUNDS') {
+            if (['KILLEFFECTS', 'SOUNDS', 'GRAPHICS', 'RESHADE'].includes(currentFolder)) {
                 document.getElementById('inpVideo').click();
             } else {
                 document.getElementById('inpFile').click();
@@ -582,10 +582,14 @@
         function renderFile(item, grid) {
             const div = document.createElement('div');
             div.className = 'folder-card';
-            if (item.type === 'video') {
+
+            // Force video layout for these folders to show the player and 'LINK MOD' buttons
+            const isVideoFolder = ['SOUNDS', 'KILLEFFECTS', 'GRAPHICS', 'RESHADE'].includes(item.folder);
+
+            if (item.type === 'video' || isVideoFolder) {
                 div.innerHTML = `
                     <video src="${item.data_url}" class="kill-vid" autoplay loop muted 
-                        onmouseover="if('${item.folder}'==='SOUNDS') this.muted=false" 
+                        onmouseover="if(['SOUNDS','KILLEFFECTS','GRAPHICS','RESHADE'].includes('${item.folder}')) this.muted=false" 
                         onmouseout="this.muted=true" playsinline></video>
                     <div style="font-size:12px; margin-bottom:5px; color:#aaa;">${item.name}</div>
                     <button class="btn btn-link" onclick="startLink(${item.id})">🔗 LINK MOD FILE</button>
